@@ -16,13 +16,14 @@ This checklist prepares an engineering package; it does not submit the plugin or
 - [x] Both included Behat scenarios passed in headless Chrome on Moodle 5.3.2: 2 scenarios and 42 steps.
 - [x] Draft English Marketplace metadata and public listing copy are prepared in `docs/MARKETPLACE.md`; no form was submitted.
 - [x] Four original 1440 × 1000 screenshots and English captions are included in `docs/screenshots` and `docs/MARKETPLACE.md`; they were reviewed for fictional data, credentials and unrelated content.
+- [x] Public source repository and release tag: https://github.com/fortunatolf-tech/Recallify and `0.1.0-beta`.
+- [x] Source, public documentation and issue-tracker URLs are recorded in `docs/MARKETPLACE.md`.
 - [x] No claim of Anki compatibility, Moodle endorsement, certification, or Marketplace acceptance is made.
 
 ## Publisher decisions still required
 
 - [ ] Confirm the legal copyright owner and replace the provisional `2026 Fortuna` notice if necessary.
-- [ ] Create a public source repository containing this exact package and a tagged release.
-- [ ] Supply accurate source, documentation, issue-tracker, support, and security-contact URLs.
+- [ ] Supply accurate support and security-contact URLs.
 - [ ] Add a responsible disclosure policy and define support scope, response times, refunds, and commercial terms.
 - [ ] Confirm current Marketplace media specifications and upload the selected prepared screenshots through the publisher account.
 - [ ] Confirm current Marketplace pricing, payment, tax, consumer, and commercial-listing terms directly with the platform.
