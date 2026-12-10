@@ -1,0 +1,66 @@
+{{!
+    @template mod_recallify/manage
+
+    Paginated teacher card list.
+
+    Context variables: cards, hascards, actionurl, addurl, backurl, search.
+
+    Example context (json):
+    {
+        "cmid": 1,
+        "actionurl": "/mod/recallify/manage.php",
+        "addurl": "/mod/recallify/card.php?id=1",
+        "backurl": "/mod/recallify/view.php?id=1",
+        "search": "biology",
+        "hascards": true,
+        "cards": [{
+            "front": "Which organelle produces ATP?",
+            "back": "The mitochondrion.",
+            "tags": "biology",
+            "suspended": false,
+            "editurl": "/mod/recallify/card.php?id=1&cardid=2",
+            "deleteurl": "/mod/recallify/manage.php?id=1&cardid=2&action=delete"
+        }]
+    }
+}}
+<div class="recallify-manage">
+    <div class="recallify-actions">
+        <a class="btn btn-primary" href="{{addurl}}">{{#str}} addcard, mod_recallify {{/str}}</a>
+        <a class="btn btn-secondary" href="{{backurl}}">{{#str}} continue, mod_recallify {{/str}}</a>
+    </div>
+    <form method="get" action="{{actionurl}}" class="recallify-search" role="search">
+        <input type="hidden" name="id" value="{{cmid}}">
+        <label for="recallify-search">{{#str}} searchcards, mod_recallify {{/str}}</label>
+        <input id="recallify-search" class="form-control" type="search" name="search" value="{{search}}">
+        <button class="btn btn-secondary" type="submit">{{#str}} search {{/str}}</button>
+    </form>
+
+    {{#hascards}}
+    <div class="table-responsive">
+        <table class="table table-striped recallify-card-table">
+            <thead><tr>
+                <th scope="col">{{#str}} front, mod_recallify {{/str}}</th>
+                <th scope="col">{{#str}} back, mod_recallify {{/str}}</th>
+                <th scope="col">{{#str}} tags, mod_recallify {{/str}}</th>
+                <th scope="col"><span class="sr-only">{{#str}} actions {{/str}}</span></th>
+            </tr></thead>
+            <tbody>
+            {{#cards}}
+                <tr>
+                    <td>{{front}}{{#suspended}} <span class="badge badge-secondary">{{#str}} suspended, mod_recallify {{/str}}</span>{{/suspended}}</td>
+                    <td>{{back}}</td>
+                    <td>{{tags}}</td>
+                    <td class="recallify-row-actions">
+                        <a class="btn btn-sm btn-secondary" href="{{editurl}}">{{#str}} edit {{/str}}</a>
+                        <a class="btn btn-sm btn-danger" href="{{deleteurl}}">{{#str}} delete {{/str}}</a>
+                    </td>
+                </tr>
+            {{/cards}}
+            </tbody>
+        </table>
+    </div>
+    {{/hascards}}
+    {{^hascards}}
+    <p class="alert alert-info">{{#str}} nocards, mod_recallify {{/str}}</p>
+    {{/hascards}}
+</div>

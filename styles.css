@@ -1,0 +1,153 @@
+/* Recallify component-scoped presentation; no external assets. */
+.recallify-actions,
+.recallify-study-form,
+.recallify-ratings,
+.recallify-session-meta,
+.recallify-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+}
+
+.recallify-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.recallify-stat {
+    min-height: 105px;
+    padding: 1rem;
+    border: 1px solid #d7dfe3;
+    border-radius: .5rem;
+    background: #f8fafb;
+}
+
+.recallify-stat strong,
+.recallify-stat span {
+    display: block;
+}
+
+.recallify-stat strong {
+    margin-bottom: .35rem;
+    color: #0f4c5c;
+    font-size: 1.8rem;
+}
+
+.recallify-search label {
+    width: 100%;
+}
+
+.recallify-search .form-control {
+    width: 100%;
+    max-width: 32rem;
+}
+
+.recallify-row-actions {
+    min-width: 160px;
+    white-space: nowrap;
+}
+
+.recallify-card {
+    max-width: 760px;
+    min-height: 240px;
+    margin: 0 auto 1.5rem;
+    padding: 3rem;
+    border: 1px solid #ccd7dc;
+    border-radius: .75rem;
+    background: #fff;
+    box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .07);
+    font-size: 1.2rem;
+    overflow-wrap: anywhere;
+}
+
+.recallify-prompt,
+.recallify-answer {
+    display: grid;
+    align-items: center;
+    min-height: 90px;
+}
+
+.recallify-study-form {
+    justify-content: center;
+}
+
+.recallify-ratings {
+    justify-content: center;
+}
+
+.recallify-rating {
+    display: flex;
+    flex-direction: column;
+    min-width: 110px;
+    min-height: 64px;
+    padding: .6rem .85rem;
+    border: 1px solid transparent;
+    border-radius: .4rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+.recallify-rating strong,
+.recallify-rating span {
+    margin: auto;
+}
+
+.recallify-rating span {
+    font-size: .8rem;
+}
+
+.recallify-again {
+    background: #a61b1b;
+}
+
+.recallify-hard {
+    background: #8a5200;
+}
+
+.recallify-good {
+    background: #176b43;
+}
+
+.recallify-easy {
+    background: #175c88;
+}
+
+.recallify-rating:focus,
+.recallify-rating:hover {
+    border-color: #111;
+    outline: 2px solid transparent;
+    filter: brightness(.9);
+}
+
+.recallify-session-meta {
+    justify-content: space-between;
+}
+
+.recallify-finish-form {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+@media (max-width: 540px) {
+    .recallify-card {
+        padding: 1.25rem;
+    }
+
+    .recallify-rating-form {
+        width: calc(50% - .5rem);
+    }
+
+    .recallify-rating {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .recallify-card {
+        transition: box-shadow .15s ease-in-out;
+    }
+}

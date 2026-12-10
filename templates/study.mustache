@@ -1,0 +1,96 @@
+{{!
+    @template mod_recallify/study
+
+    Accessible study prompt, answer and self-assessment controls.
+
+    Context variables: cmid, sessionid, reviews, sesskey, presented, actionurl,
+    backurl, hascard, revealed, token, cardid, front, back, ratings.
+
+    Example context (json):
+    {
+        "cmid": 1,
+        "sessionid": 2,
+        "reviews": 3,
+        "sesskey": "examplekey",
+        "presented": 1780000000,
+        "actionurl": "/mod/recallify/study.php",
+        "backurl": "/mod/recallify/view.php?id=1",
+        "hascard": true,
+        "revealed": true,
+        "token": "123e4567-e89b-42d3-a456-426614174000",
+        "cardid": 4,
+        "front": "<p>Which organelle produces ATP?</p>",
+        "back": "<p>The mitochondrion.</p>",
+        "ratings": [{
+            "rating": 3,
+            "class": "good",
+            "label": "Good",
+            "help": "I recalled correctly with normal effort.",
+            "interval": "1 day"
+        }]
+    }
+}}
+<div class="recallify-study">
+    <div class="recallify-session-meta">
+        <span>{{#str}} sessionprogress, mod_recallify, {{reviews}} {{/str}}</span>
+        <a href="{{backurl}}">{{#str}} continue, mod_recallify {{/str}}</a>
+    </div>
+
+    {{#hascard}}
+    <div class="recallify-card" aria-live="polite">
+        <section class="recallify-prompt" aria-label="{{#str}} front, mod_recallify {{/str}}">
+            {{{front}}}
+        </section>
+        {{#revealed}}
+        <hr>
+        <section class="recallify-answer" aria-label="{{#str}} back, mod_recallify {{/str}}">
+            {{{back}}}
+        </section>
+        {{/revealed}}
+    </div>
+
+    {{^revealed}}
+    <form method="post" action="{{actionurl}}" class="recallify-study-form">
+        <input type="hidden" name="id" value="{{cmid}}">
+        <input type="hidden" name="session" value="{{sessionid}}">
+        <input type="hidden" name="cardid" value="{{cardid}}">
+        <input type="hidden" name="action" value="reveal">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <button class="btn btn-primary btn-lg" type="submit">{{#str}} showanswer, mod_recallify {{/str}}</button>
+    </form>
+    {{/revealed}}
+
+    {{#revealed}}
+    <div class="recallify-ratings" role="group" aria-label="{{#str}} review, mod_recallify {{/str}}">
+        {{#ratings}}
+        <form method="post" action="{{actionurl}}" class="recallify-rating-form">
+            <input type="hidden" name="id" value="{{cmid}}">
+            <input type="hidden" name="session" value="{{sessionid}}">
+            <input type="hidden" name="cardid" value="{{cardid}}">
+            <input type="hidden" name="action" value="rate">
+            <input type="hidden" name="rating" value="{{rating}}">
+            <input type="hidden" name="token" value="{{token}}">
+            <input type="hidden" name="presented" value="{{presented}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <button class="recallify-rating recallify-{{class}}" type="submit" title="{{help}}">
+                <strong>{{label}}</strong>
+                <span>{{interval}}</span>
+            </button>
+        </form>
+        {{/ratings}}
+    </div>
+    {{/revealed}}
+    {{/hascard}}
+
+    {{^hascard}}
+    <p class="alert alert-success">{{#str}} sessioncomplete, mod_recallify {{/str}}</p>
+    {{/hascard}}
+
+    <form method="post" action="{{actionurl}}" class="recallify-finish-form">
+        <input type="hidden" name="id" value="{{cmid}}">
+        <input type="hidden" name="session" value="{{sessionid}}">
+        <input type="hidden" name="action" value="finish">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <button class="btn btn-secondary" type="submit">{{#str}} finishsession, mod_recallify {{/str}}</button>
+    </form>
+</div>

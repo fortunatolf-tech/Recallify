@@ -1,0 +1,64 @@
+{{!
+    @template mod_recallify/dashboard
+
+    Learner summary and activity actions.
+
+    Context variables: totalcards, studiedcards, newavailable, due, reviews30,
+    retention, forecast, canreview, canmanage, canreport, studyurl, manageurl, reporturl.
+
+    Example context (json):
+    {
+        "totalcards": 12,
+        "studiedcards": 5,
+        "newavailable": 7,
+        "due": 3,
+        "reviews30": 20,
+        "retention": 85,
+        "hasforecast": true,
+        "forecast": [{"label": "10 Dec", "count": 3, "today": true}],
+        "canreview": true,
+        "canmanage": true,
+        "canreport": true,
+        "studyurl": "/mod/recallify/study.php?id=1",
+        "manageurl": "/mod/recallify/manage.php?id=1",
+        "reporturl": "/mod/recallify/report.php?id=1"
+    }
+}}
+<div class="recallify-dashboard">
+    <div class="recallify-actions">
+        {{#canreview}}
+        <a class="btn btn-primary" href="{{studyurl}}">{{#str}} study, mod_recallify {{/str}}</a>
+        {{/canreview}}
+        {{#canmanage}}
+        <a class="btn btn-secondary" href="{{manageurl}}">{{#str}} managecards, mod_recallify {{/str}}</a>
+        {{/canmanage}}
+        {{#canreport}}
+        <a class="btn btn-secondary" href="{{reporturl}}">{{#str}} reports, mod_recallify {{/str}}</a>
+        {{/canreport}}
+    </div>
+
+    <div class="recallify-stat-grid">
+        <div class="recallify-stat"><strong>{{totalcards}}</strong><span>{{#str}} totalcards, mod_recallify {{/str}}</span></div>
+        <div class="recallify-stat"><strong>{{due}}</strong><span>{{#str}} duetoday, mod_recallify {{/str}}</span></div>
+        <div class="recallify-stat"><strong>{{newavailable}}</strong><span>{{#str}} newtoday, mod_recallify {{/str}}</span></div>
+        <div class="recallify-stat"><strong>{{studiedcards}}</strong><span>{{#str}} studiedcards, mod_recallify {{/str}}</span></div>
+        <div class="recallify-stat"><strong>{{reviews30}}</strong><span>{{#str}} reviews30, mod_recallify {{/str}}</span></div>
+        <div class="recallify-stat"><strong>{{retention}}%</strong><span>{{#str}} retention, mod_recallify {{/str}}</span></div>
+    </div>
+
+    {{#hasforecast}}
+    <section class="recallify-forecast" aria-labelledby="recallify-forecast-title">
+        <h3 id="recallify-forecast-title">{{#str}} forecast, mod_recallify {{/str}}</h3>
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead><tr><th scope="col">{{#str}} day, mod_recallify {{/str}}</th><th scope="col">{{#str}} scheduled, mod_recallify {{/str}}</th></tr></thead>
+                <tbody>
+                {{#forecast}}
+                    <tr{{#today}} class="table-active"{{/today}}><td>{{label}}</td><td>{{count}}</td></tr>
+                {{/forecast}}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    {{/hasforecast}}
+</div>

@@ -1,0 +1,52 @@
+{{!
+    @template mod_recallify/report
+
+    Teacher report with aggregate learner performance.
+
+    Context variables: rows, hasrows.
+
+    Example context (json):
+    {
+        "hasrows": true,
+        "rows": [{
+            "fullname": "Example Learner",
+            "email": "learner@example.invalid",
+            "studied": 8,
+            "reviews": 24,
+            "retention": 87,
+            "lapses": 2,
+            "lastreviewed": "10 December 2026"
+        }]
+    }
+}}
+<div class="recallify-report">
+    {{#hasrows}}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead><tr>
+                <th scope="col">{{#str}} student, mod_recallify {{/str}}</th>
+                <th scope="col">{{#str}} studiedcards, mod_recallify {{/str}}</th>
+                <th scope="col">{{#str}} reviews, mod_recallify {{/str}}</th>
+                <th scope="col">{{#str}} retentionall, mod_recallify {{/str}}</th>
+                <th scope="col">{{#str}} lapses, mod_recallify {{/str}}</th>
+                <th scope="col">{{#str}} lastreviewed, mod_recallify {{/str}}</th>
+            </tr></thead>
+            <tbody>
+            {{#rows}}
+                <tr>
+                    <td>{{fullname}}<br><small>{{email}}</small></td>
+                    <td>{{studied}}</td>
+                    <td>{{reviews}}</td>
+                    <td>{{retention}}%</td>
+                    <td>{{lapses}}</td>
+                    <td>{{lastreviewed}}</td>
+                </tr>
+            {{/rows}}
+            </tbody>
+        </table>
+    </div>
+    {{/hasrows}}
+    {{^hasrows}}
+    <p class="alert alert-info">{{#str}} noreportdata, mod_recallify {{/str}}</p>
+    {{/hasrows}}
+</div>
