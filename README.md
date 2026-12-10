@@ -18,7 +18,7 @@ Recallify is an original Moodle activity module for teacher-authored flashcards 
 - Give teachers paginated, aggregate learner reports without exposing card answers.
 - Export and delete learner data through Moodle's Privacy API.
 - Back up and restore cards, scheduling state, sessions, and review history with identifier remapping.
-- Use English or Brazilian Portuguese interfaces.
+- Use English or Brazilian Portuguese interfaces in the GitHub source and full release. The Marketplace submission ZIP contains English only; translations are submitted through AMOS after approval.
 
 Recallify does **not** import or export Anki packages, implement Anki synchronization, or claim FSRS, SM-2, or Anki scheduling compatibility. No Anki source code, translations, visual assets, protocols, or brand identity are included.
 
@@ -27,6 +27,11 @@ Recallify does **not** import or export Anki packages, implement Anki synchroniz
 For Moodle 4.5, extract the `recallify` directory to `mod/recallify`. For Moodle 5.1 and later, extract it to `public/mod/recallify`. Then run the Moodle upgrade from Site administration or the command line.
 
 See the [Brazilian Portuguese installation and configuration guide](docs/INSTALL.pt_BR.md) for prerequisites, settings, permissions, upgrade, and removal instructions.
+
+## Distribution packages
+
+- The **GitHub full package** retains `lang/en` and `lang/pt_br` for production installations that need Brazilian Portuguese.
+- The **Marketplace package** contains `lang/en` only, as required by the current submission guidelines. It is built separately and does not remove or modify translations in the source tree or full package.
 
 ## Documentation
 
@@ -50,7 +55,7 @@ Learner scheduling state, review history, and study sessions remain in the Moodl
 
 ## Project status
 
-This is a beta engineering release validated locally on Moodle 4.5.16+ and Moodle 5.3.2 with MariaDB. Other supported Moodle database drivers have not received runtime validation. On Moodle 5.3, both Behat journeys passed in headless Chrome: 2 scenarios and 42 steps. Manual browser journeys were also performed. Read the validation report before production deployment.
+This is a beta engineering release validated locally on Moodle 4.5.16+ and Moodle 5.3.2 with MariaDB. The Moodle 5.3.2 suite also passed on MySQL 8.4.13 and PostgreSQL 17.12: each database run completed 26 tests and 80,090 assertions. SQL Server, production concurrency and intermediate Moodle branches have not received runtime validation. On Moodle 5.3, both Behat journeys passed in headless Chrome: 2 scenarios and 42 steps. Manual browser journeys were also performed. Read the validation report before production deployment.
 
 Marketplace submission, commercial terms, publisher metadata, final screenshots, support commitments, and legal approval remain publisher responsibilities. Local validation does not imply Moodle Marketplace acceptance or endorsement.
 

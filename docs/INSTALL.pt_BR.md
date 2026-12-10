@@ -4,7 +4,7 @@
 
 - Moodle 4.5, 5.0, 5.1, 5.2 ou 5.3, dentro do suporte indicado em `version.php`.
 - PHP compatível com a versão do Moodle instalada. O código do plugin usa sintaxe compatível com PHP 8.1, mas isso não reduz os requisitos de PHP do próprio Moodle.
-- Banco de dados suportado pelo Moodle. Os testes locais desta versão foram executados somente com MariaDB 11.4.14; PostgreSQL, MySQL e SQL Server ainda precisam de validação no ambiente de destino.
+- Banco de dados suportado pelo Moodle. No Moodle 5.3.2, a suíte passou com MariaDB 11.4.14, MySQL 8.4.13 e PostgreSQL 17.12; no Moodle 4.5.16+, passou com MariaDB 11.4.14. SQL Server e os demais ambientes de destino ainda precisam de validação específica.
 - Acesso de administrador ao Moodle e permissão para gravar no diretório de módulos.
 
 Confirme os requisitos específicos da sua versão em `docs/REQUIREMENTS.md`. Não instale esta versão beta em produção sem backup, ambiente de homologação e teste de restauração.

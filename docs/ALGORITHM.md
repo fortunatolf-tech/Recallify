@@ -80,4 +80,4 @@ There is no unseeded randomness. Identical state and rating inputs produce the s
 - A unique answer UUID makes retries and double-clicks idempotent.
 - Card/state/session records are locked using the active Moodle database driver's supported mechanism.
 
-Only MariaDB received runtime lock validation in this release. Other database implementations require environment-specific concurrency testing before production use.
+The automated integration suite, including transaction and record-locking paths, passed on MariaDB 11.4.14, MySQL 8.4.13 and PostgreSQL 17.12. No production concurrency or lock-contention test was performed; SQL Server and each intended production environment still require specific validation.

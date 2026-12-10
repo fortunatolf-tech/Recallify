@@ -47,4 +47,4 @@ The development sites run Moodle `DEBUG_DEVELOPER`; rejected requests can theref
 
 ## Remaining assurance work
 
-This release has not received an independent penetration test, formal accessibility audit, production concurrency test, or runtime validation on PostgreSQL, MySQL, or SQL Server. Physical keyboard-only navigation still requires a manual assistive-technology and keyboard pass. Security issues should be reported privately through the publisher's future security-contact channel rather than a public issue containing exploit details.
+The automated Moodle 5.3.2 integration suite passed on MariaDB 11.4.14, MySQL 8.4.13 and PostgreSQL 17.12, including transaction and record-locking paths. This is not a production concurrency or lock-contention test. This release has not received an independent penetration test, formal accessibility audit, production concurrency test, or runtime validation on SQL Server. Physical keyboard-only navigation still requires a manual assistive-technology and keyboard pass. Security issues should be reported privately through the publisher's future security-contact channel rather than a public issue containing exploit details.
